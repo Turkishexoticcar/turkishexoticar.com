@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Turkish Exotic Cars — Luxury Spotter Club</title>
+  <meta name="description" content="Turkish Exotic Cars: Türkiye'nin lüks & egzotik otomobil spotter topluluğu. Spotunu gönder, sayfada yerini al!" />
+  <meta property="og:title" content="Turkish Exotic Cars — Luxury Spotter Club" />
+  <meta property="og:description" content="Türkiye'nin lüks & egzotik otomobil spotter topluluğu. Spot gönder, sayfada yerini al." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://turkishexoticar.info" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <!-- Favicon & App Icons (logonu assets klasörüne koy) -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0b0c;--card:#111214;--muted:#9aa0a6;--gold:#d4af37;--gold-2:#b68f22;--accent:#22d3ee}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:#eaecef;font-family:Poppins,Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.4px}
+    .brand-logo{width:28px;height:28px;border-radius:8px;background:url('/assets/logo.svg') center/cover no-repeat, linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 0 0 2px rgba(212,175,55,.15)}
+    .nav-links{display:flex;gap:18px}
+    .nav a{opacity:.9}
+    .nav a:hover{opacity:1;color:var(--gold)}
+    .mobile-toggle{display:none}
+    /* HERO */
+    .hero{position:relative;isolation:isolate}
+    .hero::before{content:"";position:absolute;inset:-80px -10vw 0 -10vw;z-index:-1;background:
+      radial-gradient(60% 60% at 20% 10%, rgba(212,175,55,.15), transparent 55%),
+      radial-gradient(50% 50% at 80% 0%, rgba(34,211,238,.09), transparent 60%),
+      radial-gradient(40% 40% at 50% 100%, rgba(255,255,255,.05), transparent 70%);filter: blur(20px)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;padding:72px 0 34px}
+    .title{font-size:clamp(28px,5vw,54px);line-height:1.05;margin:0 0 12px;font-weight:800}
+    .subtitle{font-size:clamp(15px,2.4vw,18px);color:var(--muted);max-width:640px}
+    .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+    .btn{padding:12px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#16171a;color:#fff;display:inline-flex;align-items:center;gap:10px;font-weight:600;transition:.2s}
+    .btn:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.6)}
+    .btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#111;font-weight:800;border:none}
+    .chips{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+    .chip{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:#cfd3d7;background:rgba(255,255,255,.02)}
+    .hero-card{background:linear-gradient(180deg,#131417,#0e0f12);border:1px solid rgba(255,255,255,.06);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .hero-card .top{padding:18px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px}
+    .status-dot{width:10px;height:10px;border-radius:999px;background:radial-gradient(circle at 30% 30%,#5df0ff,#00c1d6)}
+    .hero-card .body{padding:18px}
+    .meta{display:flex;gap:12px;flex-wrap:wrap}
+    .meta .tag{padding:6px 10px;border-radius:999px;background:rgba(212,175,55,.08);color:#f2e5b0;border:1px solid rgba(212,175,55,.25)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .ph{height:120px;border-radius:16px;background:linear-gradient(145deg,#17181c,#0f1013);border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+    .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.05) 15%, transparent 30%);transform:translateX(-100%);animation:shine 3s infinite}
+    @keyframes shine{50%{transform:translateX(100%)}}
+    /* Sections */
+    .section{padding:54px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .section h2{font-size:clamp(22px,3vw,32px);margin:0 0 12px}
+    .lead{color:var(--muted)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:20px}
+    .submit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .list{display:grid;gap:10px;margin:14px 0}
+    .list li{color:#cdd3da}
+    .email-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+    .email{padding:12px 16px;border-radius:12px;background:#0f1013;border:1px dashed rgba(212,175,55,.5);color:#f8f8f8;font-weight:700}
+    /* Featured */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:#101114;border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .feature img{aspect-ratio:16/10;object-fit:cover}
+    .feature .p{padding:12px;display:flex;justify-content:space-between;align-items:center}
+    .badge{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);font-size:12px}
+    /* Form */
+    form.upload{display:grid;gap:12px}
+    .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+    input,textarea,select{background:#0e0f12;color:#e9ecf1;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
+    input[type=file]{padding:10px;background:#0e0f12}
+    .btn.small{padding:10px 14px;border-radius:10px}
+    .hint{color:#97a0ad;font-size:13px}
+    /* FOOTER */
+    footer{padding:34px 0;border-top:1px solid rgba(255,255,255,.06);color:#b9bec6}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .foot small{color:#8f96a3}
+    /* Responsive */
+    @media (max-width:940px){.hero-grid{grid-template-columns:1fr}.submit-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav-links{display:none}.mobile-toggle{display:block;background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:8px 10px}.mobile-menu{display:none;flex-direction:column;gap:12px;padding:12px 0}.mobile-menu a{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-logo" aria-hidden="true"></span> Turkish Exotic Cars</div>
+      <div class="nav-links">
+        <a href="#submit">Spot Gönder</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#about">Hakkımızda</a>
+        <a href="https://www.instagram.com/turkishexotic.cars" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <button class="mobile-toggle" aria-label="Menü" onclick="document.querySelector('.mobile-menu').style.display = (document.querySelector('.mobile-menu').style.display==='flex'?'none':'flex')">☰</button>
+    </div>
+    <div class="container mobile-menu">
+      <a href="#submit" onclick="this.closest('.mobile-menu').style.display='none'">Spot Gönder</a>
+      <a href="#gallery" onclick="this.closest('.mobile-menu').style.display='none'">Galeri</a>
+      <a href="#about" onclick="this.closest('.mobile-menu').style.display='none'">Hakkımızda</a>
+      <a href="https://www.instagram.com/turkishexotic.cars" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="title">Luxury Spotter Club —<br/>Türkiye'nin egzotik otomobil sahnesi</h1>
+        <p class="subtitle">Turkish Exotic Cars, Türkiye'de yakalanan <b>en nadir</b> ve <b>en özel</b> otomobillerin küratörlüğünü yapar. Spotunu gönder, hikâyenin parçası ol.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:submit@turkishexoticar.info?subject=Spot%20Gonderimi%20-%20Turkish%20Exotic%20Cars">📩 Spot Gönder</a>
+          <a class="btn" href="https://www.instagram.com/turkishexotic.cars" target="_blank" rel="noopener">📷 Instagram'da Takip Et</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Hypercar</span>
+          <span class="chip">Gumball 3000</span>
+          <span class="chip">Classic Icons</span>
+          <span class="chip">JDM & Euro</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="top">
+          <span class="status-dot"></span>
+          <strong>Şu anda gönderim kabul ediyoruz</strong>
+        </div>
+        <div class="body">
+          <p class="lead">Paylaşım kuralları:</p>
+          <ul class="list">
+            <li>Fotoğraf/videonun <b>sana ait</b> olması veya sahibinden izin alınmış olması.</li>
+            <li>Şehir ve model bilgisi mümkünse eklenmeli.</li>
+            <li>Plaka gizliliğine saygı (isteğe bağlı mozaik).</li>
+          </ul>
+          <div class="meta">
+            <span class="tag">Seçilenler: sayfada <b>feature</b> + etiket</span>
+            <span class="tag">Yüksek çözünürlük tercih</span>
+          </div>
+          <div class="grid" id="gallery">
+            <!-- Instagram embed (Snapwidget/Lightwidget gibi bir servisle kendi feed kodunu buraya yapıştır) -->
+            <iframe title="Instagram Feed" src="https://snapwidget.com/embed/1042719" style="width:100%;height:320px;border:0;overflow:hidden;border-radius:16px;background:#0f1013"></iframe>
+            <div class="ph"></div>
+            <div class="ph"></div>
+          </div>
+            <div class="ph"></div>
+            <div class="ph"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="submit">
+    <div class="container submit-grid">
+      <div class="card">
+        <h2>Spot Gönder</h2>
+        <p class="lead">Yolda gördüğün lüks/egzotik otomobili bize gönder. En iyi kareler <b>@turkishexotic.cars</b> hesabında yayınlanır.</p>
+        <div class="email-box">
+          <code class="email">submit@turkishexoticar.info</code>
+          <a class="btn" href="mailto:submit@turkishexoticar.info?subject=Spot%20Gonderimi&body=Model%2C%20Lokasyon%2C%20Tarih%20bilgilerini%20ekleyiniz.%20IG%20etiketiniz%3A">E‑posta oluştur</a>
+        </div>
+        <div class="list">
+          <li>Mail yoluyla göndermek istemeyenler için aşağıda <b>hızlı yükleme formu</b> mevcut.</li>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Öne Çıkan Kategoriler</h2>
+        <ul class="list">
+          <li>Hypercars: Bugatti, Koenigsegg, Pagani</li>
+          <li>Supercars: Lamborghini, Ferrari, McLaren</li>
+          <li>Special Builds: Brabus & Mansory</li>
+          <li>Classics: Countach, F40, 300SL, vs.</li>
+        </ul>
+        <p class="lead">Video gönderilerinde ilk <b>3 saniye</b> kuralına dikkat: net ses veya güçlü bir giriş!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured submissions -->
+  <section class="section" id="featured">
+    <div class="container">
+      <h2>Seçtiklerimiz</h2>
+      <p class="lead">Topluluktan seçtiğimiz son spotlar.</p>
+      <div class="cards">
+        <article class="feature"><img src="/assets/feat-1.jpg" alt="Lamborghini Aventador SVJ"><div class="p"><span>Aventador SVJ</span><span class="badge">Istanbul</span></div></article>
+        <article class="feature"><img src="/assets/feat-2.jpg" alt="Koenigsegg CCX"><div class="p"><span>Koenigsegg CCX</span><span class="badge">TR Plate</span></div></article>
+        <article class="feature"><img src="/assets/feat-3.jpg" alt="Ferrari 296 GTB"><div class="p"><span>Ferrari 296 GTB</span><span class="badge">Feature</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload form (Formspree) -->
+  <section class="section" id="upload">
+    <div class="container">
+      <div class="card">
+        <h2>Hızlı Yükleme Formu</h2>
+        <p class="lead">Mail atmak istemiyorsan, fotoğrafını/videonu buradan gönder. Seçilen gönderilerde adın veya @etiketin paylaşılır.</p>
+        <!-- TODO: Formspree form id'ni aşağıdaki action'a ekle (https://formspree.io/) -->
+        <form class="upload" action="https://formspree.io/f/your-form-id" method="POST" enctype="multipart/form-data">
+          <div class="row">
+            <input name="name" placeholder="Ad Soyad / @Instagram" required>
+            <input name="email" type="email" placeholder="E‑posta (geri dönüş için)" required>
+          </div>
+          <div class="row">
+            <input name="model" placeholder="Model (örn. Ferrari 296 GTB)" required>
+            <input name="city" placeholder="Şehir / Lokasyon" required>
+          </div>
+          <textarea name="notes" rows="4" placeholder="Notlar (tarih, hikâye, gizlilik tercihi vb.)"></textarea>
+          <input type="file" name="file" accept="image/*,video/*" required>
+          <button class="btn primary small" type="submit">Gönder 🚀</button>
+          <p class="hint">Gönderimle birlikte görselin yayınlanması için gerekli izinleri verdiğimi onaylıyorum.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="card">
+        <h2>Hakkımızda</h2>
+        <p class="lead">Turkish Exotic Cars, İstanbul merkezli bir <b>luxury spotter kolektifi</b>dir. Amacımız, Türkiye'de yakalanan nadir otomobilleri arşivlemek, topluluğu büyütmek ve otomobil kültürünü ileri taşımaktır.</p>
+        <p class="lead">Gönderilerde zaman zaman <b>hikâye anlatımı</b> kullanırız (Brabus & Mansory gibi özel yapımlarda), teknik bilgi ve doğru model tespiti bizim için esastır.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <strong>Turkish Exotic Cars</strong><br/>
+        <small>Luxury Spotter Club — Istanbul</small>
+      </div>
+      <div>
+        <small>İletişim: <a href="mailto:submit@turkishexoticar.info">submit@turkishexoticar.info</a></small><br/>
+        <small>Instagram: <a href="https://www.instagram.com/turkishexotic.cars" target="_blank" rel="noopener">@turkishexotic.cars</a></small>
+      </div>
+      <div>
+        <small>© <span id="y"></span> Turkish Exotic Cars — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
